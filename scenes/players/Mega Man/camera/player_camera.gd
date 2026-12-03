@@ -52,7 +52,7 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	var last_frame = frame_count_after_teleport
 	Physics.top_tile_of_screen_view = get_camera_screen_center().y - 100
-	if PlayerValues.player.global_position.distance_to(get_camera_screen_center()) > _death_distance:
+	if PlayerValues.active_in_stage and PlayerValues.player.global_position.distance_to(get_camera_screen_center()) > _death_distance:
 		if not PlayerValues.player.is_dead and not PlayerValues.is_teleporting:
 			set_physics_process(false)
 			PlayerValues.player.in_pit()
