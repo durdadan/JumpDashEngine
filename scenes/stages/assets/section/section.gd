@@ -31,6 +31,11 @@ var limit_right: float
 var limit_bottom: float
 var limits:Dictionary
 
+export(bool) var _transition_up := true
+export(bool) var _transition_down := true
+export(bool) var _transition_left := true
+export(bool) var _transition_right := true
+
 var transition_dir: Vector2
 var add_boss_door_offset: float
 
@@ -85,17 +90,22 @@ func _update_direction(previous_section: Section) -> void:
 
 	if is_vertical:
 		if global_position.y > previous_section.global_position.y:
-			transition_dir = Vector2.DOWN
+			if previous_section._transition_down:
+				transition_dir = Vector2.DOWN
 			# print("Transition Direction: DOWN")
 		else:
-			transition_dir = Vector2.UP
+			if previous_section._transition_up:
+				# FIXME: doesn't stop player from climbing
+				transition_dir = Vector2.UP
 			# print("Transition Direction: UP")
 	else:
 		if global_position.x > previous_section.global_position.x:
-			transition_dir = Vector2.RIGHT
+			if previous_section._transition_right:
+				transition_dir = Vector2.RIGHT
 			# print("Transition Direction: RIGHT")
 		else:
-			transition_dir = Vector2.LEFT
+			if previous_section._transition_left:
+				transition_dir = Vector2.LEFT
 			# print("Transition Direction: LEFT")
 
 func _set_width(value: int) -> void:
