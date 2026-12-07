@@ -663,7 +663,7 @@ __meta__ = {
 [node name="RightArrow" type="AnimatedSprite" parent="Menu_Left"]
 position = Vector2( 248, 104 )
 frames = SubResource( 33 )
-frame = 5
+frame = 2
 playing = true
 
 [node name="Ram Slots" type="Control" parent="Menu_Left"]
@@ -1471,6 +1471,7 @@ position = Vector2( 8, 8 )
 [node name="Selection_Icon" type="AnimatedSprite" parent="Menu_Right"]
 position = Vector2( 32, 33 )
 frames = SubResource( 47 )
+frame = 1
 playing = true
 __meta__ = {
 "_edit_lock_": true
