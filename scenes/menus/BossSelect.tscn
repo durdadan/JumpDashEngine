@@ -1086,14 +1086,14 @@ position = Vector2( 101, 128 )
 z_index = 2
 frames = SubResource( 34 )
 animation = "flash"
-frame = 5
+frame = 4
 playing = true
 
 [node name="right_arrow" type="AnimatedSprite" parent="."]
 position = Vector2( 155, 128 )
 frames = SubResource( 41 )
 animation = "flash"
-frame = 5
+frame = 4
 playing = true
 
 [connection signal="animation_finished" from="CanvasLayer/AnimationPlayer" to="." method="_on_transition_animation"]
