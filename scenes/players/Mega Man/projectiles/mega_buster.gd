@@ -17,9 +17,9 @@ var is_charged = false
 #-------------------------------------------------
 
 func _ready() -> void:
+	$Audio/Shoot.play()
 	if not $PreciseVisibilityNotifier2D.is_on_screen():
 		queue_free()
-	$Audio/Shoot.play()
 
 	if direction.x < 0:
 		$Sprite.flip_h = true
